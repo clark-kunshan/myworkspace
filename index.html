@@ -1,117 +1,844 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Clark • 个人主页</title>
-  <meta name="description" content="Clark 的个人主页 — 简洁、响应式、现代的 GitHub Pages 模板">
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人人生历程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#004d61',
+                        secondary: '#00303f',
+                        accent: '#00b8d4',
+                        dark: '#000000',
+                        light: '#ffffff',
+                        warmGray: '#f5efe0',
+                        warmBrown: '#8b6b47'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+        
+        .glass {
+            background: rgba(0, 77, 97, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #00b8d4;
+            border: 3px solid #000;
+        }
+        
+        .photo-card {
+            transition: all 0.3s ease;
+        }
+        
+        .photo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 184, 212, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00b8d4;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #00b8d4, transparent);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #004d61;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00b8d4;
+        }
+    </style>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#">Clark</a>
-      <button id="nav-toggle" class="nav-toggle" aria-label="打开导航" aria-expanded="false">
-        <span class="hamburger" aria-hidden="true"></span>
-      </button>
-      <nav id="main-nav" class="nav" aria-label="主导航">
-        <ul>
-          <li><a href="#about">关于</a></li>
-          <li><a href="#projects">项目</a></li>
-          <li><a href="#contact">联系</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <h1>你好，我是 Clark</h1>
-        <p class="lead">软件工程师 · 前端工程 · 开源爱好者</p>
-        <p class="cta-row">
-          <a class="btn" href="#projects">查看我的项目</a>
-          <a class="btn ghost" href="#contact">联系我</a>
-        </p>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container grid about-grid">
-        <div class="card">
-          <h2>关于我</h2>
-          <p>我专注于构建现代、可访问和高性能的 Web 应用。喜欢将新技术用于实际项目。</p>
-          <p>目前位于：中国 · 远程工作</p>
+<body class="bg-dark text-light min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-bold text-accent">
+                    <span class="font-serif">My</span> Journey
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link hover:text-accent transition-colors">关于我</a>
+                    <a href="#timeline" class="nav-link hover:text-accent transition-colors">人生历程</a>
+                    <a href="#career" class="nav-link hover:text-accent transition-colors">工作履历</a>
+                    <a href="#gallery" class="nav-link hover:text-accent transition-colors">生活照片</a>
+                    <a href="#contact" class="nav-link hover:text-accent transition-colors">联系方式</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-light focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
-        <aside class="profile-card" aria-label="个人信息">
-          <div class="avatar" aria-hidden="true">CK</div>
-          <ul class="meta">
-            <li>邮件: <a href="mailto:clark@example.com">clark@example.com</a></li>
-            <li>GitHub: <a href="https://github.com/clark-kunshan" target="_blank" rel="noreferrer">@clark-kunshan</a></li>
-            <li>位置: China</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section id="projects" class="section gray">
-      <div class="container">
-        <h2>精选项目</h2>
-        <div class="projects-grid">
-          <article class="project">
-            <h3>项目 A</h3>
-            <p>描述一个简短的项目说明，展示技术栈与亮点。</p>
-            <p><a class="muted" href="#">查看详情 →</a></p>
-          </article>
-          <article class="project">
-            <h3>项目 B</h3>
-            <p>描述另一个项目，展示贡献或重要成果。</p>
-            <p><a class="muted" href="#">查看详情 →</a></p>
-          </article>
-          <article class="project">
-            <h3>项目 C</h3>
-            <p>小工具或开源包的简短说明。</p>
-            <p><a class="muted" href="#">查看详情 →</a></p>
-          </article>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary py-4">
+            <div class="container mx-auto px-6 flex flex-col space-y-4">
+                <a href="#about" class="hover:text-accent transition-colors">关于我</a>
+                <a href="#timeline" class="hover:text-accent transition-colors">人生历程</a>
+                <a href="#career" class="hover:text-accent transition-colors">工作履历</a>
+                <a href="#gallery" class="hover:text-accent transition-colors">生活照片</a>
+                <a href="#contact" class="hover:text-accent transition-colors">联系方式</a>
+            </div>
         </div>
-      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary to-secondary opacity-80"></div>
+        <div class="absolute inset-0 bg-[url('https://picsum.photos/seed/hero/1920/1080.jpg')] bg-cover bg-center opacity-20"></div>
+        <div class="container mx-auto px-6 z-10 text-center">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 font-serif">
+                    我的<span class="text-accent">人生</span>旅程
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto text-gray-300">
+                    记录每一个精彩瞬间，分享人生路上的风景与故事
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#about" class="px-8 py-3 bg-accent text-dark font-semibold rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">
+                        了解更多
+                    </a>
+                    <a href="#gallery" class="px-8 py-3 border border-accent text-accent font-semibold rounded-full hover:bg-accent hover:text-dark transition-all transform hover:scale-105">
+                        浏览照片
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-accent">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="container">
-        <h2>联系我</h2>
-        <p>欢迎通过邮件或 GitHub 联系我。</p>
-        <form id="contact-form" class="contact-form" novalidate>
-          <div class="field-row">
-            <label for="name" class="visually-hidden">姓名</label>
-            <input id="name" name="name" placeholder="你的名字" required>
-          </div>
-          <div class="field-row">
-            <label for="email" class="visually-hidden">邮箱</label>
-            <input id="email" name="email" type="email" placeholder="你的邮箱" required>
-          </div>
-          <div class="field-row">
-            <label for="message" class="visually-hidden">信息</label>
-            <textarea id="message" name="message" rows="4" placeholder="你的留言" required></textarea>
-          </div>
-          <div class="field-row">
-            <button class="btn" type="submit">发送</button>
-          </div>
-          <p class="notice" id="contact-notice" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-b from-dark to-secondary">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center section-title fade-in">关于我</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3 fade-in">
+                    <div class="relative">
+                        <div class="w-64 h-64 mx-auto rounded-full overflow-hidden border-4 border-accent shadow-lg">
+                            <img src="https://picsum.photos/seed/profile/400/400.jpg" alt="个人照片" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-accent text-dark px-4 py-2 rounded-full font-semibold">
+                            <i class="fas fa-camera mr-2"></i>摄影爱好者
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 fade-in">
+                    <h3 class="text-2xl font-bold mb-4 text-accent">你好，我是<span class="text-light">张明</span></h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        我是一名热爱生活、热爱工作的普通人。在这个网站上，我想分享我的人生旅程，记录那些珍贵的瞬间和经历。从学生时代到职场生涯，从旅行探险到日常生活，每一段经历都塑造了今天的我。
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        我相信生活中的每一个细节都值得被记录，每一段经历都有其独特的价值。通过这个网站，我希望能够与大家分享我的故事，也期待听到你们的故事。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="glass px-4 py-2 rounded-full">
+                            <i class="fas fa-map-marker-alt text-accent mr-2"></i>北京
+                        </div>
+                        <div class="glass px-4 py-2 rounded-full">
+                            <i class="fas fa-briefcase text-accent mr-2"></i>产品经理
+                        </div>
+                        <div class="glass px-4 py-2 rounded-full">
+                            <i class="fas fa-heart text-accent mr-2"></i>摄影、旅行、阅读
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Clark — 基于 GitHub Pages 部署</p>
-      <nav>
-        <a class="muted" href="https://github.com/clark-kunshan" target="_blank" rel="noreferrer">GitHub</a>
-      </nav>
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-secondary">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center section-title fade-in">人生历程</h2>
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-1 bg-accent opacity-30"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-12">
+                    <!-- Item 1 -->
+                    <div class="flex flex-col md:flex-row items-start fade-in">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                            <div class="glass p-6 rounded-xl inline-block">
+                                <h3 class="text-xl font-bold text-accent mb-2">2023年</h3>
+                                <h4 class="text-lg font-semibold mb-2">创业之路</h4>
+                                <p class="text-gray-300">开始了自己的创业之旅，创立了一家专注于数字营销的小型公司。虽然充满挑战，但每一天都让我成长。</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-center justify-center w-8">
+                            <div class="w-4 h-4 bg-accent rounded-full"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="flex flex-col md:flex-row items-start fade-in">
+                        <div class="md:w-1/2 md:pr-12"></div>
+                        <div class="hidden md:flex items-center justify-center w-8">
+                            <div class="w-4 h-4 bg-accent rounded-full"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 mb-4 md:mb-0">
+                            <div class="glass p-6 rounded-xl inline-block">
+                                <h3 class="text-xl font-bold text-accent mb-2">2018年</h3>
+                                <h4 class="text-lg font-semibold mb-2">职业转型</h4>
+                                <p class="text-gray-300">从技术开发转向产品管理，开始了新的职业篇章。这个转变让我对产品有了更全面的理解，也找到了更适合自己的发展方向。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="flex flex-col md:flex-row items-start fade-in">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                            <div class="glass p-6 rounded-xl inline-block">
+                                <h3 class="text-xl font-bold text-accent mb-2">2015年</h3>
+                                <h4 class="text-lg font-semibold mb-2">职场起步</h4>
+                                <p class="text-gray-300">大学毕业后进入了一家互联网公司，开始了我的职业生涯。从一名初级开发工程师做起，逐渐积累了宝贵的工作经验。</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-center justify-center w-8">
+                            <div class="w-4 h-4 bg-accent rounded-full"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="flex flex-col md:flex-row items-start fade-in">
+                        <div class="md:w-1/2 md:pr-12"></div>
+                        <div class="hidden md:flex items-center justify-center w-8">
+                            <div class="w-4 h-4 bg-accent rounded-full"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 mb-4 md:mb-0">
+                            <div class="glass p-6 rounded-xl inline-block">
+                                <h3 class="text-xl font-bold text-accent mb-2">2011年</h3>
+                                <h4 class="text-lg font-semibold mb-2">大学时光</h4>
+                                <p class="text-gray-300">进入大学学习计算机科学，开启了一段充满探索和成长的旅程。在这里，我不仅学到了专业知识，还结识了许多志同道合的朋友。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 5 -->
+                    <div class="flex flex-col md:flex-row items-start fade-in">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                            <div class="glass p-6 rounded-xl inline-block">
+                                <h3 class="text-xl font-bold text-accent mb-2">1993年</h3>
+                                <h4 class="text-lg font-semibold mb-2">人生起点</h4>
+                                <p class="text-gray-300">出生在一个小城市，开始了人生的旅程。童年的简单快乐和对世界的好奇心，成为了我日后探索世界的动力。</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-center justify-center w-8">
+                            <div class="w-4 h-4 bg-accent rounded-full"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Section -->
+    <section id="career" class="py-20 bg-gradient-to-b from-secondary to-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center section-title fade-in">工作履历</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Career Item 1 -->
+                <div class="glass p-6 rounded-xl fade-in">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-building text-dark text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-accent">创意科技有限公司</h3>
+                            <p class="text-gray-400">2023年至今</p>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">创始人 & CEO</h4>
+                    <p class="text-gray-300 mb-4">创立了一家专注于数字营销解决方案的公司，带领团队为客户提供创新的营销策略和技术支持。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">团队管理</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">战略规划</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">业务拓展</span>
+                    </div>
+                </div>
+                
+                <!-- Career Item 2 -->
+                <div class="glass p-6 rounded-xl fade-in">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-laptop-code text-dark text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-accent">未来科技集团</h3>
+                            <p class="text-gray-400">2018-2023</p>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">高级产品经理</h4>
+                    <p class="text-gray-300 mb-4">负责公司核心产品的规划与设计，带领产品团队完成多个成功产品的开发与迭代，用户增长超过200%。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">产品规划</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">用户研究</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">数据分析</span>
+                    </div>
+                </div>
+                
+                <!-- Career Item 3 -->
+                <div class="glass p-6 rounded-xl fade-in">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-dark text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-accent">互联网创新公司</h3>
+                            <p class="text-gray-400">2015-2018</p>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">前端开发工程师</h4>
+                    <p class="text-gray-300 mb-4">负责公司网站和移动应用的前端开发工作，优化用户体验，提高页面加载速度和交互流畅度。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">前端开发</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">UI设计</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">性能优化</span>
+                    </div>
+                </div>
+                
+                <!-- Career Item 4 -->
+                <div class="glass p-6 rounded-xl fade-in">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-graduation-cap text-dark text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-accent">XX大学</h3>
+                            <p class="text-gray-400">2011-2015</p>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">计算机科学学士学位</h4>
+                    <p class="text-gray-300 mb-4">主修计算机科学与技术，辅修工商管理。在校期间积极参与各类编程竞赛和创新项目，获得多项奖学金。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">编程竞赛</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">学生会主席</span>
+                        <span class="bg-primary bg-opacity-50 px-3 py-1 rounded-full text-sm">创新项目</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center section-title fade-in">生活照片</h2>
+            
+            <!-- Gallery Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8 fade-in">
+                <button class="gallery-filter active px-6 py-2 rounded-full bg-accent text-dark font-semibold transition-all" data-filter="all">全部</button>
+                <button class="gallery-filter px-6 py-2 rounded-full bg-primary bg-opacity-50 text-light font-semibold transition-all hover:bg-accent hover:text-dark" data-filter="travel">旅行</button>
+                <button class="gallery-filter px-6 py-2 rounded-full bg-primary bg-opacity-50 text-light font-semibold transition-all hover:bg-accent hover:text-dark" data-filter="work">工作</button>
+                <button class="gallery-filter px-6 py-2 rounded-full bg-primary bg-opacity-50 text-light font-semibold transition-all hover:bg-accent hover:text-dark" data-filter="life">生活</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Photo 1 -->
+                <div class="photo-card glass rounded-xl overflow-hidden fade-in" data-category="travel">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/travel1/600/400.jpg" alt="旅行照片" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="text-lg font-bold">日本之旅</h3>
+                            <p class="text-gray-300 text-sm">2022年春季的日本之旅，樱花盛开的季节</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 2 -->
+                <div class="photo-card glass rounded-xl overflow-hidden fade-in" data-category="work">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/work1/600/400.jpg" alt="工作照片" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="text-lg font-bold">产品发布会</h3>
+                            <p class="text-gray-300 text-sm">公司新产品发布会的现场照片</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 3 -->
+                <div class="photo-card glass rounded-xl overflow-hidden fade-in" data-category="life">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/life1/600/400.jpg" alt="生活照片" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="text-lg font-bold">周末野餐</h3>
+                            <p class="text-gray-300 text-sm">和朋友们在公园的周末野餐时光</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 4 -->
+                <div class="photo-card glass rounded-xl overflow-hidden fade-in" data-category="travel">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/travel2/600/400.jpg" alt="旅行照片" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="text-lg font-bold">云南之行</h3>
+                            <p class="text-gray-300 text-sm">云南丽江古城的美丽风景</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 5 -->
+                <div class="photo-card glass rounded-xl overflow-hidden fade-in" data-category="work">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/work2/600/400.jpg" alt="工作照片" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="text-lg font-bold">团队建设</h3>
+                            <p class="text-gray-300 text-sm">公司团队建设活动的合影</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 6 -->
+                <div class="photo-card glass rounded-xl overflow-hidden fade-in" data-category="life">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/life2/600/400.jpg" alt="生活照片" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="text-lg font-bold">烹饪爱好</h3>
+                            <p class="text-gray-300 text-sm">周末在家尝试的新菜谱</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upload Button -->
+            <div class="mt-12 text-center fade-in">
+                <button id="upload-btn" class="px-8 py-3 bg-accent text-dark font-semibold rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">
+                    <i class="fas fa-cloud-upload-alt mr-2"></i>上传新照片
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-dark to-primary">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center section-title fade-in">联系方式</h2>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2 fade-in">
+                    <h3 class="text-2xl font-bold mb-6 text-accent">与我联系</h3>
+                    <p class="text-gray-300 mb-8">如果您有任何问题或想要了解更多信息，请随时通过以下方式与我联系。我很乐意收到您的来信！</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">电子邮件</h4>
+                                <p class="text-gray-300">example@email.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">电话</h4>
+                                <p class="text-gray-300">+86 123 4567 8910</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">地址</h4>
+                                <p class="text-gray-300">北京市朝阳区某某街道123号</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-dark hover:bg-opacity-80 transition-all">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-dark hover:bg-opacity-80 transition-all">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-dark hover:bg-opacity-80 transition-all">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-dark hover:bg-opacity-80 transition-all">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 fade-in">
+                    <form class="glass p-6 rounded-xl">
+                        <div class="mb-6">
+                            <label for="name" class="block text-sm font-semibold mb-2">姓名</label>
+                            <input type="text" id="name" class="w-full bg-dark bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-accent transition-colors" placeholder="请输入您的姓名">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-semibold mb-2">电子邮件</label>
+                            <input type="email" id="email" class="w-full bg-dark bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-accent transition-colors" placeholder="请输入您的电子邮件">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-sm font-semibold mb-2">主题</label>
+                            <input type="text" id="subject" class="w-full bg-dark bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-accent transition-colors" placeholder="请输入消息主题">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-semibold mb-2">消息内容</label>
+                            <textarea id="message" rows="4" class="w-full bg-dark bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-accent transition-colors" placeholder="请输入您的消息内容"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-accent text-dark font-semibold py-3 rounded-lg hover:bg-opacity-90 transition-all transform hover:scale-105">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="#" class="text-2xl font-bold text-accent">
+                        <span class="font-serif">My</span> Journey
+                    </a>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    © 2023 个人人生历程. 保留所有权利.
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-accent transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                <div class="absolute inset-0 bg-dark opacity-90"></div>
+            </div>
+            
+            <div class="glass inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform rounded-xl" role="dialog" aria-modal="true" aria-labelledby="modal-headline">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-accent" id="modal-headline">上传新照片</h3>
+                    <button id="close-modal" class="text-gray-400 hover:text-light transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="upload-form">
+                    <div class="mb-6">
+                        <label for="photo-title" class="block text-sm font-semibold mb-2">照片标题</label>
+                        <input type="text" id="photo-title" class="w-full bg-dark bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-accent transition-colors" placeholder="请输入照片标题">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="photo-category" class="block text-sm font-semibold mb-2">照片分类</label>
+                        <select id="photo-category" class="w-full bg-dark bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-accent transition-colors">
+                            <option value="travel">旅行</option>
+                            <option value="work">工作</option>
+                            <option value="life">生活</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="photo-description" class="block text-sm font-semibold mb-2">照片描述</label>
+                        <textarea id="photo-description" rows="3" class="w-full bg-dark bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-accent transition-colors" placeholder="请输入照片描述"></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2">选择照片</label>
+                        <div class="border-2 border-dashed border-gray-700 rounded-lg p-6 text-center">
+                            <input type="file" id="photo-file" class="hidden" accept="image/*">
+                            <label for="photo-file" class="cursor-pointer">
+                                <div class="text-gray-400 mb-2">
+                                    <i class="fas fa-cloud-upload-alt text-3xl"></i>
+                                </div>
+                                <p class="text-gray-400">点击或拖拽照片到此处上传</p>
+                                <p class="text-gray-500 text-sm mt-1">支持 JPG, PNG, GIF 格式</p>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" id="cancel-upload" class="px-6 py-2 bg-gray-700 text-light rounded-lg hover:bg-gray-600 transition-colors">
+                            取消
+                        </button>
+                        <button type="submit" class="px-6 py-2 bg-accent text-dark font-semibold rounded-lg hover:bg-opacity-90 transition-all">
+                            上传
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-  </footer>
 
-  <script src="js/script.js" defer></script>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Gallery Filter
+        const filterButtons = document.querySelectorAll('.gallery-filter');
+        const photoCards = document.querySelectorAll('.photo-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-accent', 'text-dark');
+                    btn.classList.add('bg-primary', 'bg-opacity-50', 'text-light');
+                });
+                
+                button.classList.remove('bg-primary', 'bg-opacity-50', 'text-light');
+                button.classList.add('bg-accent', 'text-dark');
+                
+                // Filter photos
+                const filter = button.getAttribute('data-filter');
+                
+                photoCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Upload Modal
+        const uploadBtn = document.getElementById('upload-btn');
+        const uploadModal = document.getElementById('upload-modal');
+        const closeModal = document.getElementById('close-modal');
+        const cancelUpload = document.getElementById('cancel-upload');
+        const uploadForm = document.getElementById('upload-form');
+        
+        uploadBtn.addEventListener('click', () => {
+            uploadModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeModal.addEventListener('click', () => {
+            uploadModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        cancelUpload.addEventListener('click', () => {
+            uploadModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Here you would normally handle the file upload
+            // For demo purposes, we'll just close the modal and show a success message
+            uploadModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            
+            // Show success notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-accent text-dark px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-y-full opacity-0';
+            notification.innerHTML = '<i class="fas fa-check-circle mr-2"></i>照片上传成功！';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-y-full', 'opacity-0');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-y-full', 'opacity-0');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        });
+        
+        // Fade in elements on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        // Initial check
+        fadeInOnScroll();
+        
+        // Check on scroll
+        window.addEventListener('scroll', fadeInOnScroll);
+        
+        // Form submission
+        const contactForm = document.querySelector('#contact form');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Here you would normally handle the form submission
+            // For demo purposes, we'll just show a success message
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-accent text-dark px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-y-full opacity-0';
+            notification.innerHTML = '<i class="fas fa-check-circle mr-2"></i>消息已发送成功！';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-y-full', 'opacity-0');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-y-full', 'opacity-0');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+            
+            // Reset form
+            contactForm.reset();
+        });
+    </script>
 </body>
 </html>
